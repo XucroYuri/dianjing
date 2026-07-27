@@ -17,7 +17,9 @@
 
 That is the problem animation has always been solving: not merely drawing form, but **granting the illusion of life**.
 
-Dianjing is building an **agent-orchestrated studio pipeline** — from intent and story through boards, layout, keys, inbetweens, color, composite, and review — where specialized AI agents collaborate the way a real animation crew does, and the system’s job is to **dot the eye**: make the work *live*.
+Dianjing is building an **agent-orchestrated studio plugin framework**. Each module (scriptwriting, art, animation, voice, editing, operations, training) maps to a real-world industry unit and can run independently or as part of the full stack. The production paradigm is **AIGC-native motion comic** — AI generates 90%+ of content; humans direct, curate, and refine. The system's job is to **dot the eye**: make the work *live*.
+
+Dianjing 正在构建一个 **Agent 编制的动画工作室插件框架**。每个模块（编剧、美术、动画、配音、剪辑、运营、培训）对应一个现实产业单元，可以独立运行，也可以在完整堆栈中协作。制作范式采用 **AIGC 原生的漫剧/动态漫画** 生产方式——AI 生成 90%+ 内容，人类负责导演、精选与精修。系统的最终职责是**点睛**：让作品「活」起来。
 
 | | English | 中文 |
 |---|---|---|
@@ -45,8 +47,8 @@ Dianjing is building an **agent-orchestrated studio pipeline** — from intent a
 4. **Retake is normal** — Industrial honesty: review loops are first-class.
 5. **Chinese studio, open craft** — Born from Chinese animation practice; speak to the world.
 
-Longer notes: [docs/VISION.en.md](./docs/VISION.en.md) · [docs/PHILOSOPHY.en.md](./docs/PHILOSOPHY.en.md)  
-中文: [docs/VISION.zh-CN.md](./docs/VISION.zh-CN.md) · [docs/PHILOSOPHY.zh-CN.md](./docs/PHILOSOPHY.zh-CN.md)
+Longer notes: [docs/VISION.en.md](./docs/VISION.en.md) · [docs/PHILOSOPHY.en.md](./docs/PHILOSOPHY.en.md) · [docs/MODULES.en.md](./docs/MODULES.en.md)  
+中文: [docs/VISION.zh-CN.md](./docs/VISION.zh-CN.md) · [docs/PHILOSOPHY.zh-CN.md](./docs/PHILOSOPHY.zh-CN.md) · [docs/MODULES.zh-CN.md](./docs/MODULES.zh-CN.md)
 
 ### Language · 语言
 
@@ -71,6 +73,8 @@ dianjing/
 ├── AGENTS.md                   # English (GitHub convention)
 ├── docs/
 │   ├── LANG_POLICY.md          # 语言策略 · Bilingual policy
+│   ├── MODULES.en.md           # Module boundaries (plugin framework)
+│   ├── MODULES.zh-CN.md        # 模块边界（插件框架）
 │   ├── VISION.en.md            # English
 │   ├── VISION.zh-CN.md         # 中文
 │   ├── PHILOSOPHY.en.md        # English

@@ -1,6 +1,11 @@
 # Architecture · 架构
 
-Dianjing's agent crew is organized as a **modular studio**, not a monolithic model.
+> **Canonical module boundaries:** [MODULES.en.md](./MODULES.en.md)  
+> **中文版:** [ARCHITECTURE.zh-CN.md](./ARCHITECTURE.zh-CN.md)
+
+Dianjing's agent crew is organized as a **collective plugin framework** — each module is independently viable, and they coordinate through shared data contracts.
+
+This document describes the agent role inventory within each module. For module philosophy, boundaries, and the AIGC-native production paradigm, see [MODULES.en.md](./MODULES.en.md).
 
 ```
                 ┌─────────────────────────────────────────────┐

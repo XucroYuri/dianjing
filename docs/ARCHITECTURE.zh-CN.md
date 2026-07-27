@@ -1,6 +1,11 @@
 # 架构 · Architecture
 
-Dianjing 的 Agent 编制以**模块化工作室**形态组织，而非单体模型。
+> **权威模块边界文档：** [MODULES.zh-CN.md](./MODULES.zh-CN.md)  
+> **English version:** [ARCHITECTURE.en.md](./ARCHITECTURE.en.md)
+
+Dianjing 的 Agent 编制以**集团化插件框架**形态组织——每个模块可独立运行，通过共享数据合约协调。
+
+本文档描述各模块内的 Agent 角色清单。模块哲学、边界定义和 AIGC 原生制作范式见 [MODULES.zh-CN.md](./MODULES.zh-CN.md)。
 
 ```
                 ┌─────────────────────────────────────────────┐
