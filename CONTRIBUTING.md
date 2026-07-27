@@ -77,7 +77,7 @@ AI tools are welcome **as labor**, not as unreviewed authors of record.
 
 ## License
 
-By contributing, you agree your contributions are licensed under the [MIT License](./LICENSE).
+This project is proprietary. By contributing, you agree that your contributions become the property of the project owner under the same proprietary terms.
 
 ---
 

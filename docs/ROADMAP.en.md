@@ -9,7 +9,7 @@ Living document. See [DEV-PLAN.en.md](./DEV-PLAN.en.md) for the detailed develop
 ## Phase 0 — Identity & scaffold *(DONE)*
 
 - [x] Name: **Dianjing / 点睛**
-- [x] Public repo + MIT license
+- [x] Public repo (proprietary)
 - [x] Vision, philosophy, contributing, conduct, agent notes
 - [x] Module boundary docs (MODULES.md)
 - [x] Spine data contracts (Script, Art, Animation, Notes)

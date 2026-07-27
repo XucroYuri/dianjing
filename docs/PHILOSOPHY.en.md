@@ -99,13 +99,9 @@ Default generators fill every gap. Dianjing should know when **not** to draw.
 
 ---
 
-## 9. Open core ethic (intent)
+## 9. IP and trade secrets
 
-- Prefer inspectable pipelines over magic  
-- Prefer versioned artifacts over irreproducible chats  
-- Prefer MIT-grade sharing for foundations unless a later decision says otherwise  
-
-(Exact open/closed boundaries for models, weights, and hosted services are TBD.)
+Dianjing contains proprietary methodologies, agent skill architectures, and production workflows. The project is closed-source. Contributions, discussions, and artifacts within this repository are confidential and owned by the project owner unless explicitly stated otherwise.
 
 ---
 

@@ -9,7 +9,7 @@
 ## Phase 0 — 身份与基础设施 *(已完成)*
 
 - [x] 命名：**Dianjing / 点睛**
-- [x] 公开仓库 + MIT 许可证
+- [x] 公开仓库（闭源）
 - [x] 愿景、理念、贡献指南、行为准则、Agent 协作者指南
 - [x] 模块边界文档（MODULES.md）
 - [x] Spine 数据合约（Script、Art、Animation、Notes）

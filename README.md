@@ -6,8 +6,8 @@
 > An AI agent–driven full-pipeline animation studio.  
 > AI Agent 驱动的全流程动画工作室。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Status: Early](https://img.shields.io/badge/status-early%20scaffold-yellow.svg)](#status)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](#license)
 
 ---
 
@@ -67,7 +67,6 @@ See [docs/LANG_POLICY.md](./docs/LANG_POLICY.md) for the full policy.
 ```
 dianjing/
 ├── README.md                   # You are here (bilingual)
-├── LICENSE                     # MIT
 ├── CONTRIBUTING.md             # English (GitHub convention)
 ├── CODE_OF_CONDUCT.md          # English (GitHub convention)
 ├── AGENTS.md                   # English (GitHub convention)
@@ -130,7 +129,13 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_COND
 
 ## License
 
-[MIT](./LICENSE) — free to use, modify, and build upon, with attribution.
+**Proprietary — All Rights Reserved.**
+
+This project is not open source. It contains trade secrets and proprietary methodologies of its owner. Unauthorized use, distribution, or reproduction is prohibited.
+
+**闭源项目 — 保留所有权利。**
+
+本项目为非开源项目，包含所有者的商业秘密和专有方法论。未经授权，禁止使用、分发或复制。
 
 ---
 

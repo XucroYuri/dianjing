@@ -20,7 +20,7 @@ Full-pipeline animation production via specialized agents, with production-liter
 | Product code | **Not started** (scaffold/docs only) |
 | Stack | **TBD** — do not invent a full monorepo stack unprompted |
 | Brand | Locked: **Dianjing / 点睛** |
-| License | MIT |
+| License | **Proprietary** — All Rights Reserved |
 
 Prefer **design discussion and small doc PRs** over premature frameworks.
 
