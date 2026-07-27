@@ -1,0 +1,158 @@
+{
+  "art_id": "dj-art-b2c3d4e5",
+  "project_id": "the-last-teahouse",
+  "script_id": "dj-script-a1b2c3d4",
+  "contract_version": "0.1.0",
+  "characters": [
+    {
+      "char_id": "char-aqi",
+      "name": "阿七",
+      "status": "approved",
+      "design_sheet": {
+        "turnarounds": [
+          {
+            "angle": "front",
+            "image": {
+              "uri": "assets/art/char-aqi/turnaround-front.png",
+              "is_human_selected": true,
+              "variants": [
+                { "uri": "assets/art/char-aqi/var-front-1.png", "selected": false, "rejected_reason": "肩膀太宽" },
+                { "uri": "assets/art/char-aqi/var-front-2.png", "selected": true },
+                { "uri": "assets/art/char-aqi/var-front-3.png", "selected": false, "rejected_reason": "年龄感偏大" }
+              ]
+            }
+          },
+          {
+            "angle": "side",
+            "image": {
+              "uri": "assets/art/char-aqi/turnaround-side.png",
+              "is_human_selected": true,
+              "variants": [
+                { "uri": "assets/art/char-aqi/var-side-1.png", "selected": true },
+                { "uri": "assets/art/char-aqi/var-side-2.png", "selected": false }
+              ]
+            }
+          },
+          {
+            "angle": "back",
+            "image": {
+              "uri": "assets/art/char-aqi/turnaround-back.png",
+              "is_human_selected": true
+            }
+          }
+        ],
+        "expressions": [
+          { "emotion": "neutral", "intensity": 2, "image": { "uri": "assets/art/char-aqi/expr-neutral.png", "is_human_selected": true } },
+          { "emotion": "contemplative", "intensity": 3, "image": { "uri": "assets/art/char-aqi/expr-contemplative.png", "is_human_selected": true } },
+          { "emotion": "determined", "intensity": 4, "image": { "uri": "assets/art/char-aqi/expr-determined.png", "is_human_selected": true } },
+          { "emotion": "sad", "intensity": 2, "image": { "uri": "assets/art/char-aqi/expr-sad.png", "is_human_selected": true } }
+        ],
+        "costume_variants": [
+          {
+            "variant_name": "日常",
+            "scene_ids": ["SC-01", "SC-02"],
+            "image": { "uri": "assets/art/char-aqi/costume-daily.png" }
+          }
+        ],
+        "color_palette": {
+          "primary": ["#3B3B3B", "#4A4A4A", "#2C2C2C"],
+          "accent": ["#1A3A5C"],
+          "skin": "#E8D5C4",
+          "hair": "#1C1C1C",
+          "eyes": "#5B7B8A"
+        },
+        "proportion_guide": {
+          "head_heights": 7,
+          "notes": "偏写实比例，肩膀略窄。左手腕疤痕必须始终可见。"
+        },
+        "style_notes": "偏写实，线条柔和。不要夸张变形。重点是「沉静」。"
+      }
+    },
+    {
+      "char_id": "char-guest",
+      "name": "客人",
+      "status": "approved",
+      "design_sheet": {
+        "turnarounds": [
+          {
+            "angle": "front",
+            "image": {
+              "uri": "assets/art/char-guest/turnaround-front.png",
+              "is_human_selected": true
+            }
+          },
+          {
+            "angle": "side",
+            "image": {
+              "uri": "assets/art/char-guest/turnaround-side.png",
+              "is_human_selected": true
+            }
+          }
+        ],
+        "expressions": [
+          { "emotion": "neutral", "intensity": 2, "image": { "uri": "assets/art/char-guest/expr-neutral.png", "is_human_selected": true } },
+          { "emotion": "determined", "intensity": 4, "image": { "uri": "assets/art/char-guest/expr-determined.png", "is_human_selected": true } },
+          { "emotion": "sad", "intensity": 3, "image": { "uri": "assets/art/char-guest/expr-sad.png", "is_human_selected": true } }
+        ],
+        "color_palette": {
+          "primary": ["#7A7A7A", "#8C8C8C", "#5A5A5A"],
+          "accent": ["#C4A35A"],
+          "skin": "#D4C4B0",
+          "hair": "#8A8A8A",
+          "eyes": "#A0C8D8"
+        },
+        "proportion_guide": {
+          "head_heights": 6.5,
+          "notes": "略短于阿七。背微驼。特别注意眼睛——必须特别亮，与全身灰色的形成对比。"
+        },
+        "style_notes": "全身灰色调为主，只有眼睛保留亮度。像灰烬里的火星。"
+      }
+    }
+  ],
+  "environments": [
+    {
+      "loc_id": "loc-teahouse",
+      "name": "老茶馆",
+      "backgrounds": [
+        {
+          "time_of_day": "dusk",
+          "image": { "uri": "assets/art/env/teahouse-dusk.png", "is_human_selected": true },
+          "lighting_key": "golden-hour"
+        },
+        {
+          "time_of_day": "night",
+          "image": { "uri": "assets/art/env/teahouse-night.png", "is_human_selected": true },
+          "lighting_key": "low-key"
+        }
+      ]
+    }
+  ],
+  "color_script": {
+    "global_palette": {
+      "background_base": "#F5E6D3",
+      "shadow_color": "#3A2E28",
+      "highlight_color": "#FFF3E0",
+      "mood_colors": {
+        "melancholy": "#5B7B8A",
+        "warmth": "#D4A76A",
+        "tension": "#4A3A3A"
+      }
+    },
+    "scene_palettes": [
+      { "scene_number": 1, "dominant_colors": ["#F5E6D3", "#D4A76A"], "mood": "黄昏的暖", "notes": "两种光相交——一半金（门口）、一半暗（角落）。" },
+      { "scene_number": 2, "dominant_colors": ["#5B7B8A", "#3A2E28"], "mood": "沉默的蓝灰色", "notes": "随着夜色加深，暖光收缩到桌面那一小片。" }
+    ]
+  },
+  "generation_metadata": {
+    "generated_by": "dj-art-lead-zh",
+    "model": "example-model-v1",
+    "consistency_checkpoint": "ckpt-teahouse-style-v1",
+    "human_curation": {
+      "curated_by": "XucroYuri",
+      "changes_summary": "客人眼睛颜色从浅蓝调为更亮的青蓝（#A0C8D8），确保在灰色皮肤上足够醒目",
+      "acceptance": "accepted-with-edits"
+    }
+  },
+  "created_at": "2026-07-27T15:00:00Z",
+  "updated_at": "2026-07-27T16:30:00Z"
+}

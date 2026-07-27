@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dianjing.dev/spine/contracts/notes.schema.json",
+  "title": "Notes Contract",
+  "description": "Review notes and retake requests exchanged between any two modules.",
+  "type": "object",
+  "required": ["note_id", "target", "author", "severity", "status", "created_at"],
+  "properties": {
+    "note_id": { "type": "string" },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+
+    "target": {
+      "type": "object",
+      "description": "What this note is about.",
+      "required": ["type", "target_id"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["project", "script", "script-scene", "art-character", "art-environment", "art-prop", "animation-shot", "animation-frame", "audio-clip", "edit-timeline", "output-file"]
+        },
+        "target_id": { "type": "string" },
+        "context": {
+          "type": "object",
+          "description": "Additional context (scene_number, char_id, shot_id, frame_number, etc.)",
+          "additionalProperties": true
+        }
+      }
+    },
+
+    "author": {
+      "type": "object",
+      "required": ["role", "id"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["human", "agent", "agent-critic"]
+        },
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "major", "minor", "suggestion"],
+      "description": "critical = must fix before downstream can proceed. suggestion = optional improvement."
+    },
+
+    "category": {
+      "type": "string",
+      "enum": [
+        "continuity-error",
+        "model-deviation",
+        "color-mismatch",
+        "timing-issue",
+        "dialogue-error",
+        "performance-note",
+        "composition-note",
+        "style-violation",
+        "technical-error",
+        "other"
+      ]
+    },
+
+    "title": { "type": "string", "description": "Short note summary." },
+    "description": { "type": "string", "description": "Detailed note content." },
+    "suggestion": { "type": "string", "description": "Optional: how to fix it." },
+    "reference_image": {
+      "type": "object",
+      "properties": {
+        "uri": { "type": "string", "format": "uri-reference" },
+        "annotation": { "type": "string", "description": "What to look at in the reference." }
+      }
+    },
+
+    "status": {
+      "type": "string",
+      "enum": ["open", "in-progress", "resolved", "wont-fix", "duplicate"],
+      "default": "open"
+    },
+
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "resolved_by": { "type": "string" },
+        "resolved_at": { "type": "string", "format": "date-time" },
+        "action_taken": { "type": "string" },
+        "new_artifact_version": { "type": "string" }
+      }
+    },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+
+    "thread": {
+      "type": "array",
+      "description": "Discussion thread on this note.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "author": { "type": "object" },
+          "text": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

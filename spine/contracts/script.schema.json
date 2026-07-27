@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dianjing.dev/spine/contracts/script.schema.json",
+  "title": "Script Contract",
+  "description": "Screenplay and story data produced by Module 1 (Scriptwriting). Consumed by Modules 2 (Art), 3 (Animation), and 4 (Voice).",
+  "type": "object",
+  "required": ["script_id", "project_id", "contract_version", "title", "beat_sheet", "characters", "scenes", "created_at"],
+  "properties": {
+    "script_id": {
+      "type": "string",
+      "description": "Unique script identifier. Format: 'dj-script-{uuid}'."
+    },
+    "project_id": {
+      "type": "string",
+      "description": "References the Project Contract this script belongs to."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Script title (may differ from project title for episodes)."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh-CN", "en"],
+      "description": "Language of the script content."
+    },
+    "episode": {
+      "type": "object",
+      "description": "Episode metadata (for series). Null for standalone projects.",
+      "properties": {
+        "season": { "type": "integer" },
+        "episode_number": { "type": "integer" },
+        "episode_title": { "type": "string" }
+      }
+    },
+
+    "beat_sheet": {
+      "type": "object",
+      "description": "Story structure broken into acts and beats.",
+      "required": ["acts"],
+      "properties": {
+        "acts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["act_number", "act_name", "beats"],
+            "properties": {
+              "act_number": { "type": "integer" },
+              "act_name": { "type": "string", "examples": ["建置", "Setup"] },
+              "beats": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["beat_number", "description"],
+                  "properties": {
+                    "beat_number": { "type": "integer" },
+                    "description": { "type": "string" },
+                    "emotional_peak": { "type": "boolean", "default": false },
+                    "turning_point": { "type": "boolean", "default": false }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "characters": {
+      "type": "array",
+      "description": "All characters appearing in the script.",
+      "items": {
+        "type": "object",
+        "required": ["char_id", "name", "role", "want", "voice_profile"],
+        "properties": {
+          "char_id": {
+            "type": "string",
+            "description": "Unique character identifier. Used across all modules.",
+            "examples": ["char-01", "char-protagonist"]
+          },
+          "name": { "type": "string" },
+          "name_en": { "type": "string" },
+          "role": {
+            "type": "string",
+            "enum": ["protagonist", "antagonist", "supporting", "minor", "cameo", "narrator"]
+          },
+          "archetype": { "type": "string", "description": "Narrative archetype (e.g. 'mentor', 'trickster')." },
+          "want": { "type": "string", "description": "The character's conscious goal." },
+          "need": { "type": "string", "description": "The character's deeper, often unconscious need." },
+          "arc_summary": { "type": "string", "description": "One-paragraph character arc." },
+
+          "voice_profile": {
+            "type": "object",
+            "description": "How the character speaks — for Voice and Script agents.",
+            "required": ["descriptors"],
+            "properties": {
+              "descriptors": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 3,
+                "maxItems": 8,
+                "description": "Voice quality keywords.",
+                "examples": [["低沉", "缓慢", "偶尔讽刺", "warm", "deliberate", "dry"]]
+              },
+              "sample_line": { "type": "string", "description": "One characteristic line showing their voice." },
+              "speech_patterns": { "type": "string", "description": "Recurring speech habits (repeated phrases, sentence length, pauses)." },
+              "pitch_range": { "type": "string", "enum": ["low", "medium-low", "medium", "medium-high", "high"] },
+              "pace": { "type": "string", "enum": ["slow", "moderate", "fast", "variable"] }
+            }
+          },
+
+          "physical_description": {
+            "type": "object",
+            "description": "Visual description for Art module. NOT the final design — input for design generation.",
+            "properties": {
+              "age_range": { "type": "string", "examples": ["20-25", "中年"] },
+              "gender_presentation": { "type": "string" },
+              "height": { "type": "string", "examples": ["average", "tall", "short"] },
+              "build": { "type": "string", "examples": ["slender", "athletic", "stocky"] },
+              "distinctive_features": { "type": "array", "items": { "type": "string" } },
+              "typical_clothing": { "type": "string" },
+              "color_notes": { "type": "string", "description": "Color associations for this character." }
+            }
+          },
+
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["with_char_id", "type", "description"],
+              "properties": {
+                "with_char_id": { "type": "string" },
+                "type": { "type": "string", "examples": ["ally", "rival", "family", "romantic", "mentor-student"] },
+                "description": { "type": "string" },
+                "dynamic": { "type": "string", "enum": ["stable", "evolving", "volatile", "distant"] }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "world": {
+      "type": "object",
+      "description": "World-building specification.",
+      "properties": {
+        "setting_summary": { "type": "string" },
+        "era": { "type": "string", "examples": ["现代都市", "近未来", "南宋"] },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["loc_id", "name", "type"],
+            "properties": {
+              "loc_id": { "type": "string" },
+              "name": { "type": "string" },
+              "type": {
+                "type": "string",
+                "enum": ["interior", "exterior", "interior-exterior"]
+              },
+              "description": { "type": "string" },
+              "mood": { "type": "string" },
+              "visual_anchors": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Key visual elements that make this location recognizable."
+              },
+              "lighting_notes": { "type": "string" }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "World rules/constraints (physics, magic system, social norms)."
+        }
+      }
+    },
+
+    "scenes": {
+      "type": "array",
+      "description": "Ordered list of scenes that constitute the script.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_number", "location_id", "time_of_day", "characters_present", "purpose", "content"],
+        "properties": {
+          "scene_number": { "type": "integer" },
+          "scene_id": { "type": "string", "examples": ["SC-03"] },
+          "location_id": { "type": "string", "description": "References world.locations[].loc_id." },
+          "time_of_day": {
+            "type": "string",
+            "enum": ["dawn", "morning", "noon", "afternoon", "dusk", "evening", "night", "undefined"]
+          },
+          "characters_present": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "char_id values of characters in this scene."
+          },
+          "conflict_type": {
+            "type": "string",
+            "enum": ["internal", "interpersonal", "external", "none", "setup", "resolution"]
+          },
+          "purpose": { "type": "string", "description": "What this scene accomplishes narratively." },
+          "emotional_arc": {
+            "type": "object",
+            "properties": {
+              "start": { "type": "string" },
+              "end": { "type": "string" }
+            }
+          },
+          "estimated_duration_seconds": { "type": "number" },
+          "is_hero_scene": {
+            "type": "boolean",
+            "default": false,
+            "description": "名场面 — hero moment worth extra budget."
+          },
+          "content": {
+            "type": "object",
+            "description": "The actual scene content.",
+            "required": ["format", "elements"],
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": ["screenplay", "motion-comic-panel", "mixed"],
+                "default": "screenplay"
+              },
+              "scene_heading": {
+                "type": "string",
+                "description": "INT./EXT. LOCATION — TIME",
+                "examples": ["内景. 老茶馆 — 黄昏", "INT. OLD TEAHOUSE — DUSK"]
+              },
+              "elements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": ["action", "dialogue", "parenthetical", "transition", "shot_note", "panel_description"]
+                    },
+                    "character_id": {
+                      "type": "string",
+                      "description": "Only for dialogue elements. References characters[].char_id."
+                    },
+                    "text": { "type": "string", "description": "The content of this element." },
+                    "subtext": { "type": "string", "description": "What the dialogue actually means (for performance direction)." },
+                    "emotion": { "type": "string", "description": "Emotional state during delivery." },
+                    "index": { "type": "integer", "description": "Order within the scene." }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "generation_metadata": {
+      "type": "object",
+      "description": "AIGC generation traceability.",
+      "properties": {
+        "generated_by": {
+          "type": "string",
+          "description": "Agent role ID (e.g. dj-script-writer-zh)."
+        },
+        "model": { "type": "string" },
+        "prompt_version": { "type": "string" },
+        "generation_params": { "type": "object" },
+        "human_curation": {
+          "type": "object",
+          "properties": {
+            "curated_by": { "type": "string" },
+            "changes_summary": { "type": "string" },
+            "acceptance": { "type": "string", "enum": ["accepted-as-is", "accepted-with-edits", "regenerated"] }
+          }
+        }
+      }
+    },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

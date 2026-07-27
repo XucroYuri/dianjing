@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dianjing.dev/spine/contracts/art.schema.json",
+  "title": "Art Contract (Settei)",
+  "description": "Visual design assets produced by Module 2 (Art Direction). Consumed by Module 3 (Animation) and Module 5 (Editing).",
+  "type": "object",
+  "required": ["art_id", "project_id", "script_id", "contract_version", "characters", "color_script", "created_at"],
+  "properties": {
+    "art_id": {
+      "type": "string",
+      "description": "Unique art package identifier."
+    },
+    "project_id": { "type": "string" },
+    "script_id": {
+      "type": "string",
+      "description": "The script this art package was generated from."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+
+    "characters": {
+      "type": "array",
+      "description": "Visual design sheets for each character.",
+      "items": {
+        "type": "object",
+        "required": ["char_id", "name", "design_sheet"],
+        "properties": {
+          "char_id": {
+            "type": "string",
+            "description": "Matches Script Contract characters[].char_id."
+          },
+          "name": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["draft", "approved", "retake"],
+            "description": "Human curation status."
+          },
+
+          "design_sheet": {
+            "type": "object",
+            "description": "The character's visual definition — the settei.",
+            "required": ["turnarounds", "expressions"],
+            "properties": {
+              "turnarounds": {
+                "type": "array",
+                "description": "Multi-angle character views.",
+                "items": {
+                  "type": "object",
+                  "required": ["angle", "image"],
+                  "properties": {
+                    "angle": {
+                      "type": "string",
+                      "enum": ["front", "front-three-quarter", "side", "back-three-quarter", "back", "three-quarter-up", "three-quarter-down"]
+                    },
+                    "image": {
+                      "type": "object",
+                      "required": ["uri"],
+                      "properties": {
+                        "uri": { "type": "string", "format": "uri-reference" },
+                        "generation_id": { "type": "string", "description": "Traceability: which generation produced this." },
+                        "is_human_selected": { "type": "boolean", "default": false },
+                        "variants": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "uri": { "type": "string" },
+                              "selected": { "type": "boolean", "default": false },
+                              "rejected_reason": { "type": "string" }
+                            }
+                          },
+                          "description": "All generated variants; selected one is the primary."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+
+              "expressions": {
+                "type": "array",
+                "description": "Expression sheet — emotional range.",
+                "items": {
+                  "type": "object",
+                  "required": ["emotion", "image"],
+                  "properties": {
+                    "emotion": { "type": "string", "examples": ["neutral", "happy", "sad", "angry", "surprised", "scared", "disgusted", "contemplative", "determined"] },
+                    "intensity": { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 },
+                    "image": {
+                      "type": "object",
+                      "required": ["uri"],
+                      "properties": {
+                        "uri": { "type": "string", "format": "uri-reference" },
+                        "is_human_selected": { "type": "boolean", "default": false }
+                      }
+                    }
+                  }
+                }
+              },
+
+              "costume_variants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["variant_name", "image"],
+                  "properties": {
+                    "variant_name": { "type": "string", "examples": ["日常", "战斗服", "formal"] },
+                    "scene_ids": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "description": "Which scenes use this variant."
+                    },
+                    "image": {
+                      "type": "object",
+                      "required": ["uri"],
+                      "properties": {
+                        "uri": { "type": "string", "format": "uri-reference" }
+                      }
+                    }
+                  }
+                }
+              },
+
+              "color_palette": {
+                "type": "object",
+                "required": ["primary", "accent"],
+                "properties": {
+                  "primary": { "type": "array", "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } },
+                  "accent": { "type": "array", "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } },
+                  "skin": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                  "hair": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                  "eyes": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+                }
+              },
+
+              "proportion_guide": {
+                "type": "object",
+                "description": "Head-height proportions and key ratios for consistency checking.",
+                "properties": {
+                  "head_heights": { "type": "number", "description": "Total height in head units." },
+                  "notes": { "type": "string" }
+                }
+              },
+
+              "style_notes": { "type": "string", "description": "Art-direction notes for this character." }
+            }
+          }
+        }
+      }
+    },
+
+    "environments": {
+      "type": "array",
+      "description": "Background/environment designs for each location.",
+      "items": {
+        "type": "object",
+        "required": ["loc_id", "name"],
+        "properties": {
+          "loc_id": { "type": "string", "description": "Matches Script Contract world.locations[].loc_id." },
+          "name": { "type": "string" },
+          "backgrounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["time_of_day", "image"],
+              "properties": {
+                "time_of_day": { "type": "string" },
+                "image": {
+                  "type": "object",
+                  "required": ["uri"],
+                  "properties": {
+                    "uri": { "type": "string", "format": "uri-reference" },
+                    "is_human_selected": { "type": "boolean" }
+                  }
+                },
+                "lighting_key": {
+                  "type": "string",
+                  "enum": ["high-key", "low-key", "silhouette", "golden-hour", "overcast", "night-interior", "custom"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prop_id", "name"],
+        "properties": {
+          "prop_id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "image": {
+            "type": "object",
+            "required": ["uri"],
+            "properties": {
+              "uri": { "type": "string", "format": "uri-reference" }
+            }
+          },
+          "used_in_scenes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "color_script": {
+      "type": "object",
+      "description": "Scene-level color palette bindings. Maps each scene to its dominant palette.",
+      "required": ["scene_palettes", "global_palette"],
+      "properties": {
+        "global_palette": {
+          "type": "object",
+          "description": "Project-wide color constants.",
+          "properties": {
+            "background_base": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "shadow_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "highlight_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "mood_colors": {
+              "type": "object",
+              "description": "Emotion → color mapping.",
+              "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        },
+        "scene_palettes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["scene_number", "dominant_colors"],
+            "properties": {
+              "scene_number": { "type": "integer" },
+              "dominant_colors": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                "minItems": 1,
+                "maxItems": 5
+              },
+              "mood": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "generation_metadata": {
+      "type": "object",
+      "properties": {
+        "generated_by": { "type": "string" },
+        "model": { "type": "string" },
+        "consistency_checkpoint": {
+          "type": "string",
+          "description": "Reference to the model checkpoint or seed used for style consistency."
+        },
+        "human_curation": { "type": "object" }
+      }
+    },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

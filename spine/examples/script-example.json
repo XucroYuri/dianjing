@@ -1,0 +1,190 @@
+{
+  "script_id": "dj-script-a1b2c3d4",
+  "project_id": "the-last-teahouse",
+  "contract_version": "0.1.0",
+  "title": "最后一间茶馆",
+  "language": "zh-CN",
+  "beat_sheet": {
+    "acts": [
+      {
+        "act_number": 1,
+        "act_name": "建置",
+        "beats": [
+          { "beat_number": 1, "description": "黄昏，老街拆迁区。阿七独自守着最后一间茶馆。" },
+          { "beat_number": 2, "description": "最后一个客人进来。不说话，只要一杯凉茶。", "turning_point": true },
+          { "beat_number": 3, "description": "阿七发现客人的手在发抖——不是冷，是害怕。" }
+        ]
+      },
+      {
+        "act_number": 2,
+        "act_name": "对抗",
+        "beats": [
+          { "beat_number": 4, "description": "客人终于开口：他是这条街最后一个拒绝签拆迁协议的人。" },
+          { "beat_number": 5, "description": "窗外推土机开始轰鸣。阿七决定：今晚不关门。", "turning_point": true },
+          { "beat_number": 6, "description": "两人坐着，喝茶，沉默。窗外漫天灰尘。" }
+        ]
+      },
+      {
+        "act_number": 3,
+        "act_name": "解决",
+        "beats": [
+          { "beat_number": 7, "description": "天亮。推土机停在茶馆门口，没有进来。" },
+          { "beat_number": 8, "description": "客人起身。在桌上放了一片茶叶。", "emotional_peak": true },
+          { "beat_number": 9, "description": "阿七收起茶叶。把门关上——但不是「打烊」，是「明天见」。" }
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "char_id": "char-aqi",
+      "name": "阿七",
+      "role": "protagonist",
+      "archetype": "guardian",
+      "want": "让最后一个客人喝完茶再走",
+      "need": "知道自己守着的不是一间空房子",
+      "arc_summary": "从等打烊到等天亮。从被动等待到主动守护。",
+      "voice_profile": {
+        "descriptors": ["低沉", "话少", "偶尔温柔", "慢节奏"],
+        "sample_line": "打烊了……但你那杯，还没凉。",
+        "speech_patterns": "短句为主。经常省去主语。说话前总有一个短暂的停顿，像在等对方先开口。",
+        "pitch_range": "medium-low",
+        "pace": "slow"
+      },
+      "physical_description": {
+        "age_range": "25-30",
+        "gender_presentation": "男性",
+        "height": "average",
+        "build": "slender",
+        "distinctive_features": ["左手手腕有一道旧烧伤疤痕", "总是用右手擦柜台"],
+        "typical_clothing": "深灰色中式对襟衫，袖口微卷，系一条洗得发白的深蓝色围裙",
+        "color_notes": "灰、蓝、茶褐——全身上下最亮的颜色是他眼睛里的光"
+      },
+      "relationships": [
+        {
+          "with_char_id": "char-guest",
+          "type": "stranger-to-ally",
+          "description": "最初的陌生人，后来成为彼此「最后一个坚守者」的见证人。",
+          "dynamic": "evolving"
+        }
+      ]
+    },
+    {
+      "char_id": "char-guest",
+      "name": "客人",
+      "role": "supporting",
+      "archetype": "reluctant-hero",
+      "want": "今晚有一个地方可以安静地坐一坐",
+      "need": "有人承认他的拒绝不是固执——是某种更慢的、更旧的东西",
+      "arc_summary": "从躲进来的恐惧者，到走出去的承认者。",
+      "voice_profile": {
+        "descriptors": ["沙哑", "断断续续", "疲惫但亮", "像一台很久没开的收音机"],
+        "sample_line": "我不是不肯搬。我是……搬不动。",
+        "speech_patterns": "句子经常断开，中间有很长的沉默。说到关键处语速会突然加快又猛然停止。",
+        "pitch_range": "medium",
+        "pace": "variable"
+      },
+      "physical_description": {
+        "age_range": "55-65",
+        "gender_presentation": "男性",
+        "height": "short",
+        "build": "stocky",
+        "distinctive_features": ["右手食指有厚茧（老笔杆子）", "背微驼", "眼睛出奇地亮"],
+        "typical_clothing": "洗得发白的灰色中山装，扣子扣到最上面一颗",
+        "color_notes": "全身灰，只有眼睛是亮的——像灰烬里还没灭的火星"
+      },
+      "relationships": [
+        {
+          "with_char_id": "char-aqi",
+          "type": "stranger-to-ally",
+          "description": "最后两个守护者。彼此不问姓名，只问「茶还热吗」。",
+          "dynamic": "evolving"
+        }
+      ]
+    }
+  ],
+  "world": {
+    "setting_summary": "近未来中国某城市的老街拆迁区。最后一条没有被推平的巷子。",
+    "era": "近未来（2040年代）",
+    "locations": [
+      {
+        "loc_id": "loc-teahouse",
+        "name": "老茶馆",
+        "type": "interior",
+        "description": "开了三代的茶馆。木桌、竹椅、墙上挂的发黄价目表。最大的特点是安静——安静到能听见茶叶在水里展开的声音。",
+        "mood": "温暖的衰败。像一根还在燃烧的蜡烛。",
+        "visual_anchors": ["竹帘", "陶壶", "墙上发黄价目表的红纸", "阿七的蓝色围裙"],
+        "lighting_notes": "主要光源：门口的自然光和室内一盏暖黄色老灯泡。黄昏时两种光相交，把茶馆分成两半——一半金、一半暗。"
+      },
+      {
+        "loc_id": "loc-street",
+        "name": "老街",
+        "type": "exterior",
+        "description": "一条即将消失的巷子。两边是已经搬空的店铺，门上贴着封条。",
+        "mood": "空。但空的下面有东西。"
+      }
+    ],
+    "rules": [
+      "这是一个没有魔法的世界——但情绪会影响光线。一个人下定决心时，他周围会稍微亮一点。"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_id": "SC-01",
+      "location_id": "loc-teahouse",
+      "time_of_day": "dusk",
+      "characters_present": ["char-aqi"],
+      "conflict_type": "setup",
+      "purpose": "建立茶馆的氛围和日常，展示阿七的生活状态。",
+      "emotional_arc": { "start": "沉静", "end": "沉静中微微不安" },
+      "estimated_duration_seconds": 45,
+      "is_hero_scene": false,
+      "content": {
+        "format": "screenplay",
+        "scene_heading": "内景. 老茶馆 — 黄昏",
+        "elements": [
+          { "type": "action", "text": "茶馆快打烊了。阿七在擦柜台，动作很慢，像在擦一件古董。", "index": 1 },
+          { "type": "action", "text": "窗外推土机的轰鸣声渐渐远去。一天又过去了。", "index": 2 },
+          { "type": "action", "text": "阿七停下手。看着空无一人的茶馆。然后继续擦。", "index": 3 }
+        ]
+      }
+    },
+    {
+      "scene_number": 2,
+      "scene_id": "SC-02",
+      "location_id": "loc-teahouse",
+      "time_of_day": "dusk",
+      "characters_present": ["char-aqi", "char-guest"],
+      "conflict_type": "setup",
+      "purpose": "引入客人。建立两人之间的沉默张力。",
+      "emotional_arc": { "start": "意外", "end": "不安的好奇" },
+      "estimated_duration_seconds": 60,
+      "is_hero_scene": false,
+      "content": {
+        "format": "screenplay",
+        "scene_heading": "内景. 老茶馆 — 黄昏",
+        "elements": [
+          { "type": "action", "text": "门被推开。阿七抬头——一个老人站在门口，逆光，看不清脸。", "index": 1 },
+          { "type": "action", "text": "老人走进来，在最角落的位子坐下。动作很轻，像怕惊动什么。", "index": 2 },
+          { "type": "dialogue", "character_id": "char-aqi", "text": "打烊了。", "subtext": "不是真的赶你走，是说——你确定要进来吗？这地方明天就不在了。", "emotion": "警惕但好奇", "index": 3 },
+          { "type": "action", "text": "老人不动。阿七注意到老人的手在发抖。", "index": 4 },
+          { "type": "dialogue", "character_id": "char-aqi", "text": "你……在等人？", "subtext": "你不是来喝茶的。你是来躲什么的。", "emotion": "试探", "index": 5 },
+          { "type": "action", "text": "老人终于抬头。眼神很亮。不像在等人，像在等一个答案。", "index": 6 },
+          { "type": "dialogue", "character_id": "char-guest", "text": "等一个不会来的人。", "subtext": "我等的东西可能永远不会来了——但我还是来了。", "emotion": "疲惫但坚定", "index": 7 }
+        ]
+      }
+    }
+  ],
+  "generation_metadata": {
+    "generated_by": "dj-script-writer-zh",
+    "model": "example-model-v1",
+    "human_curation": {
+      "curated_by": "XucroYuri",
+      "changes_summary": "调整了客人 voice_profile 的节奏描述，让他的断句更自然",
+      "acceptance": "accepted-with-edits"
+    }
+  },
+  "created_at": "2026-07-27T12:00:00Z",
+  "updated_at": "2026-07-27T14:30:00Z"
+}

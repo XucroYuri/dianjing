@@ -1,0 +1,128 @@
+{
+  "animation_id": "dj-anim-c3d4e5f6",
+  "project_id": "the-last-teahouse",
+  "script_id": "dj-script-a1b2c3d4",
+  "art_id": "dj-art-b2c3d4e5",
+  "contract_version": "0.1.0",
+  "production_mode": "motion-comic",
+  "shots": [
+    {
+      "shot_id": "dj-shot-sc01-001",
+      "scene_number": 1,
+      "shot_number": 1,
+      "shot_description": "茶馆全景。黄昏光从门口照进来。阿七在擦柜台。",
+      "is_hero_shot": false,
+      "status": "approved",
+      "frames": [
+        {
+          "frame_number": 1,
+          "image": {
+            "uri": "assets/animation/sc01/shot001/frame-001.png",
+            "is_human_selected": true,
+            "variants": [
+              { "uri": "assets/animation/sc01/shot001/var-1.png", "selected": false, "rejected_reason": "角色面部不够清晰" },
+              { "uri": "assets/animation/sc01/shot001/var-2.png", "selected": true },
+              { "uri": "assets/animation/sc01/shot001/var-3.png", "selected": false, "rejected_reason": "光线太暗" }
+            ]
+          },
+          "duration_ms": 4000,
+          "characters_in_frame": ["char-aqi"],
+          "consistency_score": 0.92
+        }
+      ],
+      "camera_motion": {
+        "type": "zoom",
+        "zoom_direction": "in",
+        "start_rect": { "x": 0, "y": 0, "width": 1, "height": 1 },
+        "end_rect": { "x": 0.15, "y": 0.1, "width": 0.7, "height": 0.8 },
+        "duration_ms": 4000,
+        "easing": "ease-in-out"
+      }
+    },
+    {
+      "shot_id": "dj-shot-sc02-001",
+      "scene_number": 2,
+      "shot_number": 1,
+      "shot_description": "门被推开。老人逆光站在门口。阿七抬头。",
+      "is_hero_shot": true,
+      "status": "approved",
+      "frames": [
+        {
+          "frame_number": 1,
+          "image": {
+            "uri": "assets/animation/sc02/shot001/frame-001.png",
+            "is_human_selected": true,
+            "variants": [
+              { "uri": "assets/animation/sc02/shot001/var-1.png", "selected": true },
+              { "uri": "assets/animation/sc02/shot001/var-2.png", "selected": false, "rejected_reason": "老人剪影太瘦" },
+              { "uri": "assets/animation/sc02/shot001/var-3.png", "selected": false },
+              { "uri": "assets/animation/sc02/shot001/var-4.png", "selected": false },
+              { "uri": "assets/animation/sc02/shot001/var-5.png", "selected": false, "rejected_reason": "阿七表情不够意外" }
+            ]
+          },
+          "duration_ms": 3000,
+          "characters_in_frame": ["char-aqi", "char-guest"],
+          "consistency_score": 0.95
+        }
+      ],
+      "camera_motion": { "type": "none" }
+    },
+    {
+      "shot_id": "dj-shot-sc02-002",
+      "scene_number": 2,
+      "shot_number": 2,
+      "shot_description": "阿七走到老人桌前。特写：老人的手在发抖。",
+      "is_hero_shot": true,
+      "status": "approved",
+      "frames": [
+        {
+          "frame_number": 1,
+          "image": {
+            "uri": "assets/animation/sc02/shot002/frame-001.png",
+            "is_human_selected": true
+          },
+          "duration_ms": 4000,
+          "characters_in_frame": ["char-guest"],
+          "dialogue_in_frame": [
+            { "char_id": "char-aqi", "text": "打烊了。", "start_offset_ms": 500, "duration_ms": 2000 },
+            { "char_id": "char-aqi", "text": "你……在等人？", "start_offset_ms": 3000, "duration_ms": 2000 },
+            { "char_id": "char-guest", "text": "等一个不会来的人。", "start_offset_ms": 6000, "duration_ms": 3500 }
+          ],
+          "consistency_score": 0.88
+        }
+      ],
+      "camera_motion": {
+        "type": "pan",
+        "pan_direction": "down",
+        "start_rect": { "x": 0.1, "y": 0, "width": 0.8, "height": 0.8 },
+        "end_rect": { "x": 0.1, "y": 0.3, "width": 0.8, "height": 0.8 },
+        "duration_ms": 2000,
+        "easing": "ease-out"
+      },
+      "overlay_effects": [
+        { "type": "vignette", "intensity": 0.4 }
+      ]
+    }
+  ],
+  "global_style": {
+    "color_grading": "warm-fade",
+    "film_grain": true,
+    "letterbox": true,
+    "transition_style": "fade"
+  },
+  "generation_metadata": {
+    "generated_by": "dj-animation-zh",
+    "model": "example-model-v1",
+    "batch_config": {
+      "variants_per_frame": 5,
+      "consistency_threshold": 0.7
+    },
+    "human_curation": {
+      "curated_by": "XucroYuri",
+      "changes_summary": "shot-sc02-001 从5个变体中选了var-1。var-5的阿七表情不错但老人剪影太瘦，已拒绝。",
+      "acceptance": "accepted-with-edits"
+    }
+  },
+  "created_at": "2026-07-27T17:00:00Z",
+  "updated_at": "2026-07-27T18:30:00Z"
+}

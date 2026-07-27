@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dianjing.dev/spine/contracts/animation.schema.json",
+  "title": "Animation Contract",
+  "description": "Frame sequences and motion data produced by Module 3 (Animation). Consumed by Module 5 (Editing). Designed for AIGC-native motion comic production.",
+  "type": "object",
+  "required": ["animation_id", "project_id", "script_id", "art_id", "contract_version", "shots", "created_at"],
+  "properties": {
+    "animation_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "script_id": { "type": "string" },
+    "art_id": {
+      "type": "string",
+      "description": "The art package (settei) used for this animation generation."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+
+    "production_mode": {
+      "type": "string",
+      "enum": ["on-twos", "on-ones", "motion-comic"],
+      "default": "motion-comic",
+      "description": "Production quality mode. motion-comic = AI-generated panels with micro-motion (default for Dianjing)."
+    },
+
+    "shots": {
+      "type": "array",
+      "description": "Ordered list of shots that constitute the animation output.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "scene_number", "shot_number", "status", "frames"],
+        "properties": {
+          "shot_id": { "type": "string" },
+          "scene_number": {
+            "type": "integer",
+            "description": "References Script Contract scene_number."
+          },
+          "shot_number": { "type": "integer" },
+          "shot_description": { "type": "string" },
+          "is_hero_shot": { "type": "boolean", "default": false },
+          "status": {
+            "type": "string",
+            "enum": ["generating", "pending_curation", "approved", "retake", "final"],
+            "description": "AIGC workflow status."
+          },
+
+          "frames": {
+            "type": "array",
+            "description": "The frame sequence for this shot. In motion-comic mode, typically 1–8 frames per shot.",
+            "items": {
+              "type": "object",
+              "required": ["frame_number", "image"],
+              "properties": {
+                "frame_number": { "type": "integer" },
+                "image": {
+                  "type": "object",
+                  "required": ["uri"],
+                  "properties": {
+                    "uri": { "type": "string", "format": "uri-reference" },
+                    "generation_id": { "type": "string" },
+                    "is_human_selected": { "type": "boolean", "default": false },
+                    "variants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "uri": { "type": "string" },
+                          "selected": { "type": "boolean", "default": false },
+                          "rejected_reason": { "type": "string" }
+                        }
+                      },
+                      "description": "All generated variants for this frame. Human selects the best one."
+                    }
+                  }
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "description": "Display duration for this frame in milliseconds.",
+                  "default": 3000
+                },
+                "characters_in_frame": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "char_id values present in this frame."
+                },
+                "dialogue_in_frame": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "char_id": { "type": "string" },
+                      "text": { "type": "string" },
+                      "start_offset_ms": { "type": "integer" },
+                      "duration_ms": { "type": "integer" }
+                    }
+                  },
+                  "description": "Dialogue that plays during this frame (for subtitle/audio alignment)."
+                },
+                "consistency_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Auto-checked consistency score vs settei. Below threshold = flagged for human review."
+                }
+              }
+            }
+          },
+
+          "camera_motion": {
+            "type": "object",
+            "description": "Camera/panel motion applied to this shot (motion-comic style).",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["none", "pan", "zoom", "pan-and-zoom", "ken-burns", "parallax", "custom"]
+              },
+              "pan_direction": {
+                "type": "string",
+                "enum": ["left", "right", "up", "down", "diagonal"]
+              },
+              "zoom_direction": {
+                "type": "string",
+                "enum": ["in", "out"]
+              },
+              "start_rect": {
+                "type": "object",
+                "description": "Normalized coordinates (0–1) for crop start.",
+                "properties": {
+                  "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "width": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "height": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              },
+              "end_rect": {
+                "type": "object",
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "width": { "type": "number" },
+                  "height": { "type": "number" }
+                }
+              },
+              "duration_ms": { "type": "integer" },
+              "easing": {
+                "type": "string",
+                "enum": ["linear", "ease-in", "ease-out", "ease-in-out"],
+                "default": "ease-in-out"
+              }
+            }
+          },
+
+          "overlay_effects": {
+            "type": "array",
+            "description": "Simple visual effects layered on the shot.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["particles", "light-leak", "film-grain", "vignette", "speed-lines", "focus-lines", "sfx-text", "custom"]
+                },
+                "intensity": { "type": "number", "minimum": 0, "maximum": 1 },
+                "params": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "global_style": {
+      "type": "object",
+      "description": "Shot-independent style parameters applied across the production.",
+      "properties": {
+        "color_grading": { "type": "string" },
+        "film_grain": { "type": "boolean", "default": false },
+        "letterbox": { "type": "boolean", "default": false },
+        "transition_style": {
+          "type": "string",
+          "enum": ["cut", "fade", "dissolve", "wipe", "none"],
+          "default": "cut"
+        }
+      }
+    },
+
+    "generation_metadata": {
+      "type": "object",
+      "properties": {
+        "generated_by": { "type": "string" },
+        "model": { "type": "string" },
+        "batch_config": {
+          "type": "object",
+          "properties": {
+            "variants_per_frame": { "type": "integer", "default": 5 },
+            "consistency_threshold": { "type": "number", "default": 0.7 }
+          }
+        },
+        "human_curation": { "type": "object" }
+      }
+    },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

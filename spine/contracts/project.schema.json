@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dianjing.dev/spine/contracts/project.schema.json",
+  "title": "Project Contract",
+  "description": "Shared project metadata consumed by all Dianjing modules.",
+  "type": "object",
+  "required": ["project_id", "title", "contract_version", "created_at"],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Unique project identifier. Format: 'dj-proj-{uuid}' or human-readable slug.",
+      "examples": ["dj-proj-a1b2c3d4", "the-last-teahouse"]
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable project title.",
+      "examples": ["最后一间茶馆", "The Last Teahouse"]
+    },
+    "title_en": {
+      "type": "string",
+      "description": "English title (if primary title is in another language)."
+    },
+    "logline": {
+      "type": "string",
+      "description": "One-sentence story summary.",
+      "maxLength": 280
+    },
+    "logline_en": {
+      "type": "string",
+      "description": "English logline."
+    },
+    "contract_version": {
+      "type": "string",
+      "description": "Semantic version of this contract schema.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": ["0.1.0"]
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh-CN", "en", "zh-CN+en"],
+      "description": "Primary production language for this project.",
+      "default": "zh-CN"
+    },
+    "genre": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Genre tags (e.g. ['fantasy', 'slice-of-life', 'wuxia'])."
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Target audience description.",
+      "examples": ["全年龄", "青年女性", "teens 13+"]
+    },
+    "tone": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tonal keywords (e.g. ['warm', 'melancholy', 'humorous'])."
+    },
+    "format": {
+      "type": "object",
+      "description": "Output format specification.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["motion-comic", "animated-short", "series-episode", "trailer", "other"],
+          "description": "Production format type."
+        },
+        "target_duration_seconds": {
+          "type": "number",
+          "description": "Target total duration in seconds."
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "4:3", "1:1"],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "string",
+          "enum": ["1080p", "720p", "4K", "custom"],
+          "default": "1080p"
+        }
+      }
+    },
+    "style_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["image", "text", "url"] },
+          "value": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      },
+      "description": "Visual/tonal references for the project."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in-progress", "review", "approved", "archived"],
+      "default": "draft"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Human or Agent identifier who created this project."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
