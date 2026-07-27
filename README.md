@@ -45,7 +45,16 @@ Dianjing is building an **agent-orchestrated studio pipeline** — from intent a
 4. **Retake is normal** — Industrial honesty: review loops are first-class.
 5. **Chinese studio, open craft** — Born from Chinese animation practice; speak to the world.
 
-Longer notes: [docs/VISION.md](./docs/VISION.md) · [docs/PHILOSOPHY.md](./docs/PHILOSOPHY.md)
+Longer notes: [docs/VISION.en.md](./docs/VISION.en.md) · [docs/PHILOSOPHY.en.md](./docs/PHILOSOPHY.en.md)  
+中文: [docs/VISION.zh-CN.md](./docs/VISION.zh-CN.md) · [docs/PHILOSOPHY.zh-CN.md](./docs/PHILOSOPHY.zh-CN.md)
+
+### Language · 语言
+
+Dianjing is **natively bilingual**. Every document has Chinese (`.zh-CN.md`) and English (`.en.md`) versions. Agent Skills are maintained in `skills/zh-CN/` and `skills/en/` as independent tracks — optimized for native speakers of each language, not translations.
+
+**点睛原生支持中英双语。** 所有文档均有中文和英文独立版本。Agent 技能在 `skills/zh-CN/` 和 `skills/en/` 中作为独立轨道维护——各自针对母语环境优化，不是互相翻译。
+
+See [docs/LANG_POLICY.md](./docs/LANG_POLICY.md) for the full policy.
 
 ---
 
@@ -55,15 +64,31 @@ Longer notes: [docs/VISION.md](./docs/VISION.md) · [docs/PHILOSOPHY.md](./docs/
 
 ```
 dianjing/
-├── README.md                 # You are here
-├── LICENSE                   # MIT
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── AGENTS.md                 # Notes for human & AI collaborators
+├── README.md                   # You are here (bilingual)
+├── LICENSE                     # MIT
+├── CONTRIBUTING.md             # English (GitHub convention)
+├── CODE_OF_CONDUCT.md          # English (GitHub convention)
+├── AGENTS.md                   # English (GitHub convention)
 ├── docs/
-│   ├── VISION.md
-│   ├── PHILOSOPHY.md
-│   └── ROADMAP.md
+│   ├── LANG_POLICY.md          # 语言策略 · Bilingual policy
+│   ├── VISION.en.md            # English
+│   ├── VISION.zh-CN.md         # 中文
+│   ├── PHILOSOPHY.en.md        # English
+│   ├── PHILOSOPHY.zh-CN.md     # 中文
+│   ├── ROADMAP.en.md           # English
+│   ├── ROADMAP.zh-CN.md        # 中文
+│   ├── ARCHITECTURE.en.md      # English
+│   ├── ARCHITECTURE.zh-CN.md   # 中文
+│   ├── CONTRIBUTING.zh-CN.md   # 中文
+│   ├── CODE_OF_CONDUCT.zh-CN.md# 中文
+│   └── AGENTS.zh-CN.md         # 中文
+├── skills/
+│   ├── en/                     # English Agent Skills
+│   │   ├── script-writer/
+│   │   └── motion-checker/
+│   └── zh-CN/                  # 中文 Agent Skills
+│       ├── script-writer/
+│       └── motion-checker/
 └── .github/
     └── ISSUE_TEMPLATE/
 ```

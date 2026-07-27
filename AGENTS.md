@@ -40,14 +40,17 @@ Prefer **design discussion and small doc PRs** over premature frameworks.
 
 ## Where truth lives
 
-| Topic | File |
-|-------|------|
-| Public pitch | `README.md` |
-| Goals | `docs/VISION.md` |
-| Constraints / taste | `docs/PHILOSOPHY.md` |
-| Sequencing | `docs/ROADMAP.md` |
-| Human contribution norms | `CONTRIBUTING.md` |
-| Behavior | `CODE_OF_CONDUCT.md` |
+| Topic | English | 中文 |
+|-------|---------|------|
+| Public pitch | `README.md` (bilingual) | `README.md` |
+| Goals | `docs/VISION.en.md` | `docs/VISION.zh-CN.md` |
+| Constraints / taste | `docs/PHILOSOPHY.en.md` | `docs/PHILOSOPHY.zh-CN.md` |
+| Sequencing | `docs/ROADMAP.en.md` | `docs/ROADMAP.zh-CN.md` |
+| Architecture | `docs/ARCHITECTURE.en.md` | `docs/ARCHITECTURE.zh-CN.md` |
+| Language policy | `docs/LANG_POLICY.md` (bilingual) | `docs/LANG_POLICY.md` |
+| Human norms | `CONTRIBUTING.md` / `docs/CONTRIBUTING.zh-CN.md` | Same |
+| Behavior | `CODE_OF_CONDUCT.md` / `docs/CODE_OF_CONDUCT.zh-CN.md` | Same |
+| Agent collaborator guide | `AGENTS.md` / `docs/AGENTS.zh-CN.md` | Same |
 
 If code and docs disagree later, **fix the lie** — don’t leave dual sources of truth.
 
