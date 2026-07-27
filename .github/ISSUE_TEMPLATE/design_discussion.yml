@@ -1,0 +1,49 @@
+name: Design discussion
+description: Architecture, pipeline, or product design (preferred in early stage)
+title: "[design] "
+labels: ["design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape **Dianjing**. Please read `docs/VISION.md` and `docs/PHILOSOPHY.md` first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Pipeline / data model
+        - Agent roles & handoffs
+        - Review / retake UX
+        - Continuity / settei
+        - Stack & tooling
+        - Naming / docs / glossary
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem are we solving? Who feels the pain?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Your recommended approach (even if rough).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else did you reject and why?
+  - type: textarea
+    id: eye-test
+    attributes:
+      label: "点睛 test"
+      description: How does this help us dot the eye — not only draw a larger dragon?
+    validations:
+      required: true
