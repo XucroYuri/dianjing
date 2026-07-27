@@ -26,6 +26,15 @@ Prefer **design discussion and small doc PRs** over premature frameworks.
 
 ---
 
+## Development discipline ⚠️ MANDATORY BEFORE CODE
+
+Read and complete the [Pre-Development Gate Checklist](./docs/DEV-DISCIPLINE.en.md#pre-development-gate-checklist) in `docs/DEV-DISCIPLINE.en.md`.
+
+Three iron rules: **Discussion First** · **First Principles** · **Bilingual Parallelism**.  
+You MUST pass adversarial review before writing any implementation.
+
+---
+
 ## Hard rules
 
 1. **Do not rename** the project, slogan, or core metaphor without explicit human maintainer approval.  
@@ -51,6 +60,7 @@ Prefer **design discussion and small doc PRs** over premature frameworks.
 | Human norms | `CONTRIBUTING.md` / `docs/CONTRIBUTING.zh-CN.md` | Same |
 | Behavior | `CODE_OF_CONDUCT.md` / `docs/CODE_OF_CONDUCT.zh-CN.md` | Same |
 | Agent collaborator guide | `AGENTS.md` / `docs/AGENTS.zh-CN.md` | Same |
+| Development discipline | `docs/DEV-DISCIPLINE.en.md` / `docs/DEV-DISCIPLINE.zh-CN.md` | Pre-dev gate |
 
 If code and docs disagree later, **fix the lie** — don’t leave dual sources of truth.
 
