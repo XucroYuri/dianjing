@@ -1,83 +1,78 @@
 # Roadmap · 路线图
 
-Living document. Dates are intentional placeholders until the first architecture discussion locks stack and scope.
+Living document. See [DEV-PLAN.en.md](./DEV-PLAN.en.md) for the detailed development plan.
+
+> **Training Module (M7) is now P0.** Training is the source of all Agent Skills.
 
 ---
 
-## L0 — Identity & scaffold *(current)*
+## Phase 0 — Identity & scaffold *(DONE)*
 
 - [x] Name: **Dianjing / 点睛**
 - [x] Public repo + MIT license
 - [x] Vision, philosophy, contributing, conduct, agent notes
-- [ ] Architecture discussion (stack, monorepo shape, artifact model)
-- [ ] Glossary (CN/EN craft terms used in product)
+- [x] Module boundary docs (MODULES.md)
+- [x] Spine data contracts (Script, Art, Animation, Notes)
+- [x] Development discipline (DEV-DISCIPLINE.md)
+- [x] Bilingual doc system (LANG_POLICY.md)
+- [x] Agent Skills seed (script-writer, motion-checker — zh-CN + en)
 
 ---
 
-## L1 — Studio data spine
+## Phase 1 — Training Module (M7) *(current)*
 
-- [ ] Project / sequence / scene / shot / cut graph
-- [ ] Versioned artifacts (board, layout, keys, color, comp)
-- [ ] Note & retake objects (who, on what, resolution)
-- [ ] Continuity contracts (character, prop, palette, world)
+> Training module builds the knowledge foundation. Each training track maps one role from beginner (L0) to expert (L5). Agent Skills are derived from training content.
 
-**Exit criteria:** A vertical slice can be *described* end-to-end as data, without agents yet.
-
----
-
-## L2 — First crew (human-in-the-loop)
-
-- [ ] Role interfaces: planner, board, layout, key, critic
-- [ ] Gate: human approve / request retake
-- [ ] Minimal UI or CLI to run a cut through the graph
-- [ ] Logging: prompts, seeds, model IDs, costs — reproducible enough to debug
-
-**Exit criteria:** One short cut from brief → reviewable frames with notes stored.
+- [ ] Training track structure: L0→L5 proficiency model per role
+- [ ] Shared knowledge base architecture
+- [ ] **Pilot: Scriptwriting Training Track** (zh-CN + en)
+  - [ ] L0→L5 content outline discussion
+  - [ ] L0: Concept intro (both languages)
+  - [ ] L1→L3: Basics → Efficient output
+  - [ ] Human tester validation
+  - [ ] Derive Scriptwriting Agent Skill from training content
+- [ ] Art Design Training Track (zh-CN + en)
+- [ ] Motion Comic Production Training Track (zh-CN + en)
+- [ ] Voice Production Training Track (zh-CN + en)
+- [ ] Editing & Assembly Training Track (zh-CN + en)
+- [ ] Content Operations Training Track (zh-CN + en)
 
 ---
 
-## L3 — Closed quality loop
+## Phase 2 — Agent Skill derivation (from training)
 
-- [ ] 动检-style automated checks (gross errors)
-- [ ] 修型-style consistency assist
-- [ ] Retake cycle UX that production people recognize
-- [ ] On-twos / on-ones (or equivalent) as explicit modes
-
-**Exit criteria:** A multi-cut micro-short survives 2–3 retake rounds without losing continuity.
-
----
-
-## L4 — Production defaults & style contracts
-
-- [ ] Settei / model-sheet enforcement tools
-- [ ] Color script → shot palette binding
-- [ ] Budget flags (hero cut vs bankable cut)
-- [ ] Pluggable render/comp backends
-
-**Exit criteria:** Two distinct visual styles on the same narrative spine.
+- [ ] Scriptwriting Agent Skill (derived from training track)
+- [ ] Art Direction Agent Skill
+- [ ] Animation Agent Skill
+- [ ] Voice Agent Skill
+- [ ] Editing Agent Skill
+- [ ] Operations Agent Skill
 
 ---
 
-## L5 — Studio readiness
+## Phase 3 — Module implementation
 
+- [ ] Module 1 (Scriptwriting) — vertical slice: logline → full Script Contract
+- [ ] Module 2 (Art) — vertical slice: script → full Art Contract
+- [ ] Module 3 (Animation) — vertical slice: script+art → full Animation Contract
+- [ ] Module 4 (Voice)
+- [ ] Module 5 (Editing) — end-to-end: assemble full output
+- [ ] Module 6 (Operations)
+
+---
+
+## Phase 4 — Integration & expansion
+
+- [ ] Full-stack integration test (one complete motion comic episode)
+- [ ] Module A (Pre-production planning)
+- [ ] Module B (Post-production operations)
 - [ ] Multi-user roles and permissions
-- [ ] Dailies / review session workflow
-- [ ] Export packages for editorial
-- [ ] Deployment story (local-first and/or hosted)
-
-**Exit criteria:** An external small team can run a week-long pilot without core authors in the room.
+- [ ] Deployment paths
 
 ---
 
 ## Explicitly later / maybe never
 
-- Full editorial NLE replacement  
-- Realtime game engine character AI as primary path  
-- Claiming “replace the director”  
-
----
-
-## How we change this doc
-
-- Roadmap shifts land in PRs with a one-paragraph “why.”  
-- Completed items move to checkboxes; canceled items are struck with reason, not silently deleted.
+- Full NLE replacement
+- Real-time game engine character AI
+- "Replace the director"
